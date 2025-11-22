@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classifica Campionato</title>
+  <style>
+    :root {
+      --amaranto: #800000;
+      --amaranto-scuro: #4d0000;
+      --bianco: #ffffff;
+      --grigio: #f4f4f4;
+      --grigio-scuro: #1c1c1c;
+      --bordo: #dddddd;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .toggle-btn {
+      display: block;
+      margin: 0 auto 1rem auto;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--amaranto);
+      color: var(--bianco);
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .toggle-btn:hover { background: #a00000; }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+    }
+    .legend-color {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+    }
+        .table-wrap {
+      border-radius: 12px;
+      padding: 0.5rem;
+      overflow-x: auto;
+      max-width: 100%;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      min-width: 720px;
+    }
+
+    thead th {
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    th, td {
+      border: 1px solid var(--bordo);
+      padding: 0.6rem 0.5rem;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    th.squadra, td.squadra { width: 26%; text-align: left; }
+
+    /* 🌞 Light mode */
+    body.light { background: var(--grigio); color: var(--amaranto); }
+    body.light h1 { color: var(--amaranto); }
+    body.light .table-wrap {
+      background: var(--bianco);
+      border: 2px solid var(--amaranto);
+      box-shadow: 0 4px 12px rgba(128,0,0,0.2);
+    }
+    body.light thead th { background: var(--amaranto); color: var(--bianco); }
+    body.light tbody tr:nth-child(even) { background: #fdf2f2; }
+    body.light tbody tr:hover { background: #ffe5e5; }
+
+    /* 🌙 Dark mode */
+    body.dark { background: var(--grigio-scuro); color: var(--bianco); }
+    body.dark h1 { color: var(--bianco); }
+    body.dark .table-wrap {
+      background: var(--amaranto-scuro);
+      border: 2px solid var(--amaranto);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    }
+    body.dark thead th { background: var(--amaranto); color: var(--bianco); }
+    body.dark tbody tr:nth-child(even) { background: rgba(255,255,255,0.05); }
+    body.dark tbody tr:hover { background: rgba(255,255,255,0.15); }
+
+    /* 🎨 Colori posizioni */
+    .pos-1 { background: #2ecc71; color: #fff; font-weight: bold; }
+    .pos-top { background: #3498db; color: #fff; font-weight: bold; }
+    .pos-playout { background: #e67e22; color: #fff; font-weight: bold; }
+    .pos-retro { background: #e74c3c; color: #fff; font-weight: bold; }
+
+    /* 🌟 Evidenzia Sommatinese */
+    .highlight-sommatinese {
+      background: #f1c40f !important;
+      color: #000 !important;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="light">
+  <h1>Classifica Campionato</h1>
+  <button class="toggle-btn" onclick="toggleMode()">🌙 Dark / 🌞 Light</button>
+
+  <!-- Legenda colori -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-color" style="background:#2ecc71"></div> 1° Promozione</div>
+    <div class="legend-item"><div class="legend-color" style="background:#3498db"></div> 2°–5° Playoff</div>
+    <div class="legend-item"><div class="legend-color" style="background:#e67e22"></div> 12°–13° Playout</div>
+    <div class="legend-item"><div class="legend-color" style="background:#e74c3c"></div> 14° Retrocessione</div>
+    <div class="legend-item"><div class="legend-color" style="background:#f1c40f"></div> Sommatinese Evidenziata</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pos</th>
+          <th class="squadra">Squadra</th>
+          <th>Punti</th>
+          <th>G</th>
+          <th>V</th>
+          <th>N</th>
+          <th>P</th>
+          <th>GF</th>
+          <th>GS</th>
+          <th>DR</th>
+        </tr>
+      </thead>
+      <tbody id="classifica-body">
+        <!-- PapaParse inserirà qui le righe dal CSV -->
+      </tbody>
+    </table>
+  </div>
+    <!-- PapaParse -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script>
+    Papa.parse("classifica.csv", {
+      download: true,
+      header: true,
+      skipEmptyLines: true,
+      complete: function(results) {
+        const tbody = document.getElementById("classifica-body");
+        results.data.forEach(riga => {
+          if (!riga.Pos) return;
+
+          // classi per la colonna Pos
+          let posClass = "";
+          if (riga.Pos === "1") posClass = "pos-1";
+          else if (["2","3","4","5"].includes(riga.Pos)) posClass = "pos-top";
+          else if (["12","13"].includes(riga.Pos)) posClass = "pos-playout";
+          else if (riga.Pos === "14") posClass = "pos-retro";
+
+          // evidenzia la riga se la squadra è Sommatinese
+          const highlightClass = (riga.Squadra.trim().toLowerCase() === "sommatinese calcio") 
+            ? "highlight-sommatinese" 
+            : "";
+
+          const tr = document.createElement("tr");
+          tr.className = highlightClass;
+          tr.innerHTML = `
+            <td class="${posClass}">${riga.Pos}</td>
+            <td class="squadra">${riga.Squadra}</td>
+            <td>${riga.Punti}</td>
+            <td>${riga.G}</td>
+            <td>${riga.V}</td>
+            <td>${riga.N}</td>
+            <td>${riga.P}</td>
+            <td>${riga.GF}</td>
+            <td>${riga.GS}</td>
+            <td>${riga.DR}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+    });
+
+    function toggleMode() {
+      document.body.classList.toggle("dark");
+      document.body.classList.toggle("light");
+    }
+  </script>
+</body>
+</html>

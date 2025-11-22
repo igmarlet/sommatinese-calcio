@@ -1,0 +1,60 @@
+/* Stile generale della sezione */
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 2rem auto;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Card base */
+.match-card {
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 1.2rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  text-decoration: none; /* se trasformi il div in <a> */
+  color: inherit;
+}
+
+/* Effetto hover */
+.match-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+/* Titolo partita */
+.match-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Punteggio */
+.match-card .score {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0.3rem 0;
+}
+
+/* Data */
+.match-card .date {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Colori in base al risultato */
+.match-card.win {
+  border-left: 6px solid #2ecc71; /* verde vittoria */
+}
+
+.match-card.draw {
+  border-left: 6px solid #f1c40f; /* giallo pareggio */
+}
+
+.match-card.loss {
+  border-left: 6px solid #e74c3c; /* rosso sconfitta */
+}

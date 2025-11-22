@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sommatinese Calcio — Rosa giocatori</title>
+  <meta name="description" content="Pagina ufficiale della rosa della Sommatinese Calcio con foto e descrizioni dei giocatori." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --card: #16161b;
+      --text: #eaeaf2;
+      --muted: #b7b7c7;
+      --accent: #8a1f2b; /* granata */
+      --accent-2: #c43b49;
+      --stroke: #272733;
+      --success: #2fb66d;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 1200px at 90% -10%, #1c1c24 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Layout */
+    .site {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+    }
+
+    header {
+      border-bottom: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(138,31,43,0.15) 0%, rgba(22,22,27,0.6) 100%);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .crest {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: conic-gradient(from 220deg, var(--accent), var(--accent-2), var(--accent));
+      box-shadow: 0 8px 24px rgba(196,59,73,0.35), inset 0 0 0 2px rgba(255,255,255,0.08);
+    }
+    .title {
+      display: grid;
+      gap: 2px;
+    }
+    .title h1 {
+      font-size: 1.25rem;
+      margin: 0;
+      letter-spacing: 0.2px;
+    }
+    .title small {
+      color: var(--muted);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 16px 8px;
+    }
+    .hero .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, rgba(22,22,27,0.9), rgba(22,22,27,0.7));
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.35);
+    }
+    .hero-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+    .hero-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Filtri */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .chip {
+      border: 1px solid var(--stroke);
+      background: #1b1b22;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .chip[data-active="true"] {
+      background: linear-gradient(180deg, var(--accent-2), var(--accent));
+      border-color: transparent;
+    }
+
+    /* Griglia rosa */
+    section#rosa {
+      padding: 12px 16px 40px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .section-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+    .section-head small {
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero .grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(22,22,27,0.9), rgba(22,22,27,0.7));
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      min-height: 140px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+    .card img {
+      width: 120px;
+      height: 100%;
+      object-fit: cover;
+      background: #20202a;
+    }
+    .card-body {
+      padding: 12px 14px;
+      display: grid;
+      gap: 6px;
+    }
+    .meta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1d1d25;
+      border: 1px solid var(--stroke);
+      color: var(--text);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    .badge span.role {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 2px rgba(196,59,73,0.25);
+    }
+    .card h4 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.2px;
+    }
+    .desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--stroke);
+      color: var(--muted);
+      padding: 18px 16px;
+      background: #121217;
+    }
+    .brandline {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    /* Utility */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header role="banner">
+      <div class="wrap brand" aria-label="Intestazione Sommatinese Calcio">
+        <div class="crest" aria-hidden="true"></div>
+        <div class="title">
+          <h1>Sommatinese Calcio</h1>
+          <small>Rosa giocatori — Stagione 2025/26</small>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenuto" class="wrap" role="main">
+      <section class="hero" aria-label="Informazioni club">
+        <div class="grid">
+          <div class="hero-card">
+            <h2>Informazioni club</h2>
+            <p><strong>Categoria:</strong> Promozione Sicilia</p>
+            <p><strong>Colori sociali:</strong> Granata</p>
+            <p><strong>Stadio:</strong> Comunale “Peppe Tricoli” — Sommatino (CL)</p>
+          </div>
+          <div class="hero-card" aria-label="Filtri ruolo">
+            <h2>Filtra per ruolo</h2>
+            <div class="filters" role="group" aria-label="Filtri">
+              <button class="chip" data-filter="tutti" data-active="true" aria-pressed="true">Tutti</button>
+              <button class="chip" data-filter="portiere" aria-pressed="false">Portieri</button>
+              <button class="chip" data-filter="difensore" aria-pressed="false">Difensori</button>
+              <button class="chip" data-filter="centrocampista" aria-pressed="false">Centrocampisti</button>
+              <button class="chip" data-filter="attaccante" aria-pressed="false">Attaccanti</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rosa" aria-label="Rosa giocatori">
+        <div class="section-head">
+          <h3>Rosa giocatori</h3>
+          <small>Foto e descrizione per ogni calciatore</small>
+        </div>
+
+        <div class="cards" id="cards">
+          <!-- Sostituisci i placeholder con i dati reali e le foto dei giocatori -->
+          <!-- Esempio card giocatore -->
+          <article class="card" data-role="portiere">
+            <img src="images/portiere-1.jpg" alt="Foto del giocatore: Portiere" loading="lazy" />
+            <div class="card-body">
+              <div class="meta">
+                <span class="badge"><span class="role"></span> Portiere</span>
+                <span>#1</span>
+                <span>Età: 24</span>
+              </div>
+              <h4>Nome Cognome</h4>
+              <p class="desc">Reattivo tra i pali, guida la linea difensiva con personalità. Ottimo nel gioco coi piedi e nelle uscite alte.</p>
+            </div>
+          </article>
+
+          <article class="card" data-role="difensore">
+            <img src="images/difensore-1.jpg" alt="Foto del giocatore: Difensore centrale" loading="lazy" />
+            <div class="card-body">
+              <div class="meta">
+                <span class="badge"><span class="role"></span> Difensore</span>
+                <span>#4</span>
+                <span>Età: 28</span>
+              </div>
+              <h4>Nome Cognome</h4>
+              <p class="desc">Leader difensivo, forte nel gioco aereo e nell’anticipo. Imposta l’azione con passaggi precisi tra le linee.</p>
+            </div>
+          </article>
+
+          <article class="card" data-role="difensore">
+            <img src="images/terzino-1.jpg" alt="Foto del giocatore: Terzino destro" loading="lazy" />
+            <div class="card-body">
+              <div class="meta">
+                <span class="badge"><span class="role"></span> Difensore</span>
+                <span>#2</span>
+                <span>Età: 25</span>
+              </div>
+              <h4>Nome Cognome</h4>
+              <p class="desc">Terzino di spinta, instancabile sulla fascia. Buon cross e marcatura aggressiva sull’uomo.</p>
+            </div>
+          </article>
+
+          <article class="card" data-role="centrocampista">
+            <img src="images/mediano-1.jpg" alt="Foto del giocatore: Centrocampista mediano" loading="lazy" />
+            <div class="card-body">
+              <div class="meta">
+                <span class="badge"><span class="role"></span> Centrocampista</span>
+                <span>#6</span>
+                <span>Età: 27</span>
+              </div>
+              <h4>Nome Cognome</h4>
+              <p class="desc">Schermo davanti alla difesa, recupera palloni e avvia la transizione. Grande resistenza e lettura tattica.</p>
+            </div>
+          </article>
+
+          <article class="card" data-role="centrocampista">
+            <img src="images/regista-1.jpg" alt="Foto del giocatore: Centrocampista regista" loading="lazy" />
+            <div class="card-body">
+              <div class="meta">
+                <span class="badge"><span class="role"></span> Centrocampista</span>
+                <span>#8</span>
+                <span>Età: 26</span>
+              </div>
+              <h4>Nome Cognome</h4>
+              <p class="desc">Regista con visione di gioco, detta i tempi e trova linee di passaggio tra le maglie avversarie.</p>
+            </div>
+          </article>
+
+          <article class="card" data-role="attaccante">
+            <img src="images/attaccante-1.jpg" alt="Foto del giocatore: Attaccante prima punta" loading="lazy" />
+            <div class="card-body">
+              <div class="meta">
+                <span class="badge"><span class="role"></span> Attaccante</span>
+                <span>#9</span>
+                <span>Età: 23</span>
+              </div>
+              <h4>Nome Cognome</h4>
+              <p class="desc">Finalizzatore d’area, attacca la profondità e conclude con entrambi i piedi. Freddo sotto porta.</p>
+            </div>
+          </article>
+
+          <!-- Aggiungi qui altre card per completare la rosa -->
+          <article class="card" data-role="attaccante">
+            <img src="images/ala-1.jpg" alt="Foto del giocatore: Ala sinistra" loading="lazy" />
+            <div class="card-body">
+              <div class="meta">
+                <span class="badge"><span class="role"></span> Attaccante</span>
+                <span>#11</span>
+                <span>Età: 22</span>
+              </div>
+              <h4>Nome Cognome</h4>
+              <p class="desc">Esterno rapido, dribbling nello stretto e cross tesi sul secondo palo. Pericoloso nell’uno contro uno.</p>
+            </div>
+          </article>
+
+          <article class="card" data-role="difensore">
+            <img src="images/difensore-2.jpg" alt="Foto del giocatore: Difensore centrale mancino" loading="lazy" />
+            <div class="card-body">
+              <div class="meta">
+                <span class="badge"><span class="role"></span> Difensore</span>
+                <span>#5</span>
+                <span>Età: 29</span>
+              </div>
+              <h4>Nome Cognome</h4>
+              <p class="desc">Mancino pulito, ottimo nel primo controllo in uscita. Coperture intelligenti e tempismo nei contrasti.</p>
+            </div>
+          </article>
+
+          <article class="card" data-role="centrocampista">
+            <img src="images/trequartista-1.jpg" alt="Foto del giocatore: Trequartista" loading="lazy" />
+            <div class="card-body">
+              <div class="meta">
+                <span class="badge"><span class="role"></span> Centrocampista</span>
+                <span>#10</span>
+                <span>Età: 24</span>
+              </div>
+              <h4>Nome Cognome</h4>
+              <p class="desc">Creativo tra le linee, rifinitura e ultime verticalizzazioni. Calci piazzati velenosi.</p>
+            </div>
+          </article>
+
+          <!-- Replica altre 8–12 card secondo necessità -->
+        </div>
+      </section>
+    </main>
+
+    <footer role="contentinfo">
+      <div class="wrap brandline">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Sommatinese Calcio — Pagina rosa</span>
+        <span class="sr-only">Fine pagina</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Filtri per ruolo (client-side)
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => { c.dataset.active = 'false'; c.setAttribute('aria-pressed','false'); });
+        chip.dataset.active = 'true';
+        chip.setAttribute('aria-pressed','true');
+        const filter = chip.dataset.filter;
+        cards.forEach(card => {
+          const role = card.getAttribute('data-role');
+          card.style.display = (filter === 'tutti' || role === filter) ? 'grid' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
